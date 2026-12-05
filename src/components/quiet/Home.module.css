@@ -1,0 +1,39 @@
+/* Home: an about-me hero under the sky; everything below is rows (see Rows.module.css). */
+.hero{padding:28px 0 26px}
+.identity{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.avatar{position:relative;flex:none;width:56px;height:56px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 8px 18px -10px #3f342060;transition:transform 320ms var(--ease)}
+.avatar img{object-fit:cover}
+.greeting{margin:0 0 2px!important;font-size:14px!important;line-height:1.5!important}
+.greeting > div{height:21px!important}
+.name{font-size:20px!important;font-weight:500!important;letter-spacing:-.02em!important;line-height:1.3!important;margin:0!important}
+.role{margin:2px 0 0!important;font-size:14px;line-height:1.5;color:var(--muted)}
+.role a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.about{max-width:620px;font-size:15.5px;line-height:1.75;letter-spacing:-.01em;text-wrap:pretty}
+.about p{margin:0 0 14px!important}
+.about p:last-child{margin:0!important}
+.about p > a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;text-decoration-thickness:1px;transition:text-decoration-color 150ms ease}
+.about [data-preview-name] > a{font-weight:400;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;text-decoration-thickness:1px}
+
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}
+.card{display:flex;flex-direction:column;gap:4px;min-width:0;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.tile{position:relative;display:grid;place-items:center;aspect-ratio:4/3;overflow:hidden;margin-bottom:6px;border-radius:10px;background:radial-gradient(120% 90% at 30% 15%,color-mix(in srgb,#fff 16%,var(--tile)),var(--tile) 60%,color-mix(in srgb,#000 14%,var(--tile)));box-shadow:0 0 0 1px color-mix(in srgb,var(--tile) 70%,var(--line)),inset 0 1px 0 #ffffff26}
+.tileMark{width:30%;height:auto;max-height:52%;filter:drop-shadow(0 6px 14px #0000002e);transition:transform 420ms var(--ease)}
+.cardKind{font-size:12.5px;color:var(--muted)}
+.cardName{display:flex;align-items:center;gap:7px;font-size:15px}
+.cardArrow{color:var(--muted);opacity:0;transform:translate(-3px,3px);transition:opacity 180ms ease,transform 220ms var(--ease)}
+.cardNote{font-size:13.5px;line-height:1.55;color:var(--muted)}
+.card:active .tile{transform:scale(.985)}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:10px}
+
+@media (hover:hover) and (pointer:fine){
+ .avatar:hover{transform:scale(1.04)}
+ .card:hover .tileMark{transform:scale(1.08) rotate(-4deg)}
+ .card:hover .cardArrow{opacity:1;transform:none}
+}
+@media (max-width:640px){
+ .hero{padding:20px 0 20px}
+ .identity{gap:14px;margin-bottom:22px}
+ .about{font-size:16px}
+ .cards{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter) * -1);padding:0 var(--gutter) 6px;scroll-padding-inline:var(--gutter);scrollbar-width:none}
+ .card{scroll-snap-align:start}
+}

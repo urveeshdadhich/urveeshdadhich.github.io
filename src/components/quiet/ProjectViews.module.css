@@ -1,0 +1,35 @@
+/* Projects: rows or a two-column screenshot grid, switched with a quiet text toggle. */
+.root{position:relative}
+.tools{display:flex;align-items:center;gap:16px}
+.toggle{display:flex;gap:2px;font-size:13px}
+.toggle button{padding:2px 6px;border:0;border-radius:6px;background:none;color:var(--muted)!important;transition:color 150ms ease,background 150ms ease}
+.toggle button[aria-checked=true]{color:var(--ink)!important;background:var(--surface)}
+
+/* Inside rows, the preview link reads as plain text. */
+.list :global([data-preview-name]) > a{font-weight:400!important;text-decoration:none!important}
+
+.grid{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}
+.card{display:flex;flex-direction:column;gap:6px;min-width:0}
+.shot{position:relative;display:block;aspect-ratio:1.6;overflow:hidden;margin-bottom:4px;border-radius:10px;background:var(--surface);box-shadow:0 0 0 1px var(--line)}
+.shot img{object-fit:cover;object-position:top;transition:transform 700ms var(--ease)}
+.shotEmpty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;padding:16px;font-size:17px;font-weight:500;color:var(--muted)}
+.cardHead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.name{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--ink)}
+.name img{border-radius:4px;object-fit:contain;flex:none}
+.icons{display:flex;gap:2px}
+.icons a{display:grid;place-items:center;width:28px;height:28px;border-radius:7px;color:var(--muted);transition:color 150ms ease,background 150ms ease}
+.card p{margin:0!important;font-size:14px;line-height:1.55;color:var(--muted)}
+
+/* Switching views: items settle in one after another. */
+.list[data-animate] li,.grid[data-animate] li{animation:itemIn 420ms var(--ease) both}
+.grid[data-animate] li{animation-delay:calc(var(--i) * 45ms)}
+@keyframes itemIn{from{opacity:0;filter:blur(4px);transform:translateY(6px)}to{opacity:1;filter:none;transform:none}}
+
+@media (hover:hover) and (pointer:fine){
+ .toggle button:hover{color:var(--ink)!important}
+ .icons a:hover{color:var(--ink);background:var(--surface)}
+ .name:hover span{text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:4px}
+ .shot:hover img{transform:scale(1.025)}
+}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.shot img{transition:none}.list[data-animate] li,.grid[data-animate] li{animation:none}}

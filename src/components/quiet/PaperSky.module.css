@@ -1,0 +1,10 @@
+/* Shader sky: full-bleed behind the top of every page, fading into the paper. */
+.sky{position:absolute;top:0;left:50%;z-index:-1;width:100vw;height:640px;transform:translateX(-50%);pointer-events:none;opacity:0;transition:opacity 1200ms var(--ease);
+ -webkit-mask-image:linear-gradient(#000 150px,#00000022 250px,#0000000c 440px,transparent 640px);mask-image:linear-gradient(#000 150px,#00000022 250px,#0000000c 440px,transparent 640px)}
+.sky[data-ready]{opacity:1}
+/* Hover ripple: a dithered ripple that follows the pointer, feathered at its edge. */
+.lens{position:absolute;top:0;left:0;width:300px;height:300px;opacity:0;scale:.6;transition:opacity 300ms ease,scale 450ms var(--ease);will-change:transform;
+ -webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent);mask-image:radial-gradient(closest-side,#000 40%,transparent)}
+.lens[data-on]{opacity:1;scale:1}
+@media (max-width:640px){.sky{height:480px;-webkit-mask-image:linear-gradient(#000 100px,#00000022 165px,transparent 460px);mask-image:linear-gradient(#000 100px,#00000022 165px,transparent 460px)}.lens{display:none}}
+@media (prefers-reduced-motion:reduce){.lens{display:none}}
