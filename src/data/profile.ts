@@ -61,7 +61,7 @@ export const certifications = [
   },
 ];
 
-export const stack = [
+export const stack: { title: string; tools: [string, string?][] }[] = [
   {
     title: "Languages",
     tools: [
@@ -69,6 +69,8 @@ export const stack = [
       ["Java", "java"],
       ["TypeScript", "typescript"],
       ["JavaScript", "javascript"],
+      ["HTML5", "html5"],
+      ["CSS3", "css3"],
     ],
   },
   {
@@ -85,16 +87,26 @@ export const stack = [
       ["Claude", "claude"],
       ["Gemini", "gemini"],
       ["Ollama", "ollama"],
+      ["Generative AI"],
+      ["Agentic AI"],
+      ["Prompt Engineering"],
+      ["Multimodal OCR"],
+      ["AI Tokenization"],
+      ["LLM APIs"],
     ],
   },
   {
     title: "Backend & Ops",
     tools: [
+      ["REST APIs"],
       ["Docker", "docker"],
       ["MongoDB", "mongodb"],
       ["PostgreSQL", "postgres"],
+      ["Git", "git"],
       ["GitHub", "github"],
+      ["GitHub Actions", "github"],
       ["Linux", "linux"],
+      ["CI/CD"],
     ],
   },
 ];
