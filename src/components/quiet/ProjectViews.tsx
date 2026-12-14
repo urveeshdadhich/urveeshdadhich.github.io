@@ -5,6 +5,7 @@ import {useEffect,useState,type CSSProperties,type ReactNode} from 'react';
 import type {QuietProject} from '@/data/quiet';
 import {GithubIcon,GlobeIcon} from './Icons';
 import PreviewLink from './PreviewLink';
+import ProjectCover from './ProjectCover';
 import {Rows,rowStyles as r} from './Rows';
 import v from './ProjectViews.module.css';
 type View='list'|'grid';
@@ -25,7 +26,7 @@ export default function ProjectViews({projects,title,more,storageKey,defaultView
   </div>
   {view==='list'?<div key="list" className={v.list} data-animate={animate?'':undefined}><Rows items={projects.map(p=>({key:p.slug,label:<PreviewLink href={p.detail??p.href} name={p.name} logo={p.logo} image={p.image} note={p.tagline}/>,meta:p.tagline??p.status}))}/></div>
   :<ul key="grid" className={v.grid} data-animate={animate?'':undefined}>{projects.map((p,i)=><li key={p.slug} className={v.card} style={{'--i':i} as CSSProperties}>
-   <Primary p={p} className={v.shot} label={`${p.name}${p.detail?' project notes':' website'}`}>{p.image?<Image src={p.image} alt="" fill sizes="(max-width:640px) 100vw, 320px"/>:<span className={v.shotEmpty}>{p.logo&&<Image src={p.logo} alt="" width={28} height={28} unoptimized/>}<span>{p.name}</span></span>}</Primary>
+   <Primary p={p} className={v.shot} label={`${p.name}${p.detail?' project notes':' website'}`}><ProjectCover slug={p.slug} name={p.name}/></Primary>
    <div className={v.cardHead}>
     <Primary p={p} className={v.name}>{p.logo&&<Image src={p.logo} alt="" width={16} height={16} unoptimized/>}<span>{p.name}</span></Primary>
     <span className={v.icons}><a href={p.href} target="_blank" rel="noreferrer" aria-label={`${p.name} website (${host(p)})`} title={host(p)}><GlobeIcon/></a>{p.repo&&<a href={p.repo} target="_blank" rel="noreferrer" aria-label={`${p.name} on GitHub`} title="GitHub"><GithubIcon/></a>}</span>

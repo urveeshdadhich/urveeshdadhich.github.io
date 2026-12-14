@@ -1,5 +1,5 @@
 import { Arrow } from "@/components/quiet/Icons";
-import Image from "next/image";
+import ProjectCover from "@/components/quiet/ProjectCover";
 import Link from "next/link";
 import type { Metadata } from "next";
 
@@ -25,7 +25,7 @@ export default function CodeReviewAiProject() {
       </header>
       <figure className="project-visual">
         <div className="project-image-frame">
-          <Image alt="Code Review AI terminal cover artwork." fill priority quality={90} sizes="(max-width: 684px) calc(100vw - 40px), 680px" src="/previews/code-review-ai.jpg" />
+          <ProjectCover slug="code-review-ai" name="Code Review AI" />
         </div>
       </figure>
       <div className="story-prose">
