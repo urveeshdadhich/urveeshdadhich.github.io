@@ -16,7 +16,7 @@ export const experience = [
   {
     company: "MyStart Circle",
     href: "https://mystartcircle.com",
-    role: "AI Engineer Intern · Remote",
+    role: "AI Engineer · Remote",
     date: "Sep 2026 to Dec 2026",
     current: false,
     description:
