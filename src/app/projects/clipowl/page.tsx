@@ -1,4 +1,5 @@
 import { Arrow } from "@/components/quiet/Icons";
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 
@@ -22,6 +23,11 @@ export default function ClipOwlProject() {
           <Link className="text-link" href="/blog/clipowl-byok">Engineering note</Link>
         </div>
       </header>
+      <figure className="project-visual">
+        <div className="project-image-frame">
+          <Image alt="ClipOwl Chrome extension cover artwork." fill priority quality={90} sizes="(max-width: 684px) calc(100vw - 40px), 680px" src="/previews/clipowl.jpg" />
+        </div>
+      </figure>
       <div className="story-prose">
         <section>
           <h2>Bring Your Own Key, zero intermediary servers</h2>
