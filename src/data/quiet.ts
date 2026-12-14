@@ -59,7 +59,7 @@ export const featuredProjects: QuietProject[] = [
     name: "OmaJob Tracker",
     href: "https://github.com/urveeshdadhich/omarchy-job-tracker",
     logo: "/brands/omajob-tracker.svg",
-    image: "/previews/omajob-tracker.png",
+    image: "/previews/omajob-tracker.jpg",
     tagline: "Job tracker plugin for the Omarchy shell",
     description:
       "A QML status-bar widget for Omarchy / Quickshell to track job applications, statuses, URLs, and resumes locally on Linux.",

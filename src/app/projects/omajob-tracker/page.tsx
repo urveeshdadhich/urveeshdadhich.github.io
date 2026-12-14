@@ -25,7 +25,7 @@ export default function OmaJobTrackerProject() {
       </header>
       <figure className="project-visual">
         <div className="project-image-frame">
-          <Image alt="OmaJob Tracker panel running inside the Omarchy desktop status bar." fill priority quality={90} sizes="(max-width: 684px) calc(100vw - 40px), 680px" src="/previews/omajob-tracker.png" />
+          <Image alt="OmaJob Tracker status-bar plugin cover artwork." fill priority quality={90} sizes="(max-width: 684px) calc(100vw - 40px), 680px" src="/previews/omajob-tracker.jpg" />
         </div>
       </figure>
       <div className="story-prose">
